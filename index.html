@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Um jogo de perguntas para aprender Educação Física enquanto joga."
+    />
+    <meta name="theme-color" content="#f5f4ed" />
+    <title>Desafio Educação Física — Conhecimento em Movimento!</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        --ink: #193331;
+        --muted: #64736a;
+        --paper: #f5f4ed;
+        --card: #fffefa;
+        --green: #266d4f;
+        --green-dark: #194f3a;
+        --lime: #d7ed85;
+        --orange: #f2a45b;
+        --line: #e8e8dc;
+        --shadow: 0 18px 55px rgb(34 54 42 / 9%);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 86% 12%, rgb(215 237 133 / 28%), transparent 25%),
+          radial-gradient(ellipse at 6% 82%, rgb(242 164 91 / 13%), transparent 27%),
+          var(--paper);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #e08b36;
+        outline-offset: 3px;
+      }
+
+      .site-header {
+        display: flex;
+        width: min(1120px, calc(100% - 48px));
+        height: 82px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 850;
+        letter-spacing: -0.035em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--green);
+        color: white;
+        font-size: 19px;
+      }
+
+      .header-note,
+      .eyebrow {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      main {
+        width: min(960px, calc(100% - 40px));
+        min-height: calc(100vh - 82px - 52px);
+        margin: 0 auto;
+        padding: 22px 0 52px;
+      }
+
+      .screen {
+        animation: arrive 360ms ease both;
+      }
+
+      @keyframes arrive {
+        from {
+          transform: translateY(8px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .welcome {
+        display: grid;
+        min-height: min(690px, calc(100vh - 155px));
+        grid-template-columns: 1.06fr 0.94fr;
+        align-items: center;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 84%);
+        border-radius: 32px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .welcome-copy {
+        padding: 66px 10px 66px 68px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+      }
+
+      .eyebrow::before {
+        width: 22px;
+        height: 2px;
+        background: var(--orange);
+        content: "";
+      }
+
+      h1,
+      h2,
+      p {
+        margin-top: 0;
+      }
+
+      .welcome h1 {
+        max-width: 490px;
+        margin: 21px 0 16px;
+        font-size: clamp(44px, 6vw, 72px);
+        font-weight: 900;
+        letter-spacing: -0.075em;
+        line-height: 0.99;
+      }
+
+      .welcome h1 span {
+        color: var(--green);
+      }
+
+      .welcome-description {
+        max-width: 420px;
+        margin-bottom: 25px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .welcome-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 28px;
+      }
+
+      .fact {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #53625a;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .primary-button {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 23px;
+        border: 0;
+        border-radius: 13px;
+        background: var(--green);
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 850;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          box-shadow 160ms ease;
+      }
+
+      .primary-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: var(--green-dark);
+        box-shadow: 0 9px 22px rgb(38 109 79 / 22%);
+      }
+
+      .primary-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.52;
+      }
+
+      .hero-art {
+        position: relative;
+        display: grid;
+        min-height: 540px;
+        align-self: stretch;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(circle at 54% 46%, rgb(255 255 255 / 48%) 0 20%, transparent 20.5%),
+          linear-gradient(145deg, #d8ed9c 0%, #bfe0a2 45%, #99c799 100%);
+      }
+
+      .hero-art::before,
+      .hero-art::after {
+        position: absolute;
+        width: 410px;
+        height: 410px;
+        border: 1px solid rgb(25 79 58 / 20%);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-art::after {
+        width: 560px;
+        height: 560px;
+      }
+
+      .court {
+        position: absolute;
+        inset: 14% 10%;
+        border: 1px solid rgb(25 79 58 / 27%);
+        border-radius: 48%;
+        transform: rotate(-24deg);
+      }
+
+      .court::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        border-left: 1px solid rgb(25 79 58 / 25%);
+        content: "";
+      }
+
+      .ball {
+        z-index: 1;
+        display: grid;
+        width: 190px;
+        height: 190px;
+        place-items: center;
+        border: 9px solid rgb(255 255 255 / 76%);
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow:
+          0 24px 40px rgb(36 76 48 / 20%),
+          inset -13px -17px 0 rgb(188 104 48 / 17%);
+        font-size: 97px;
+        transform: rotate(-12deg);
+        animation: bounce 3.2s ease-in-out infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-12deg);
+        }
+
+        50% {
+          transform: translateY(-10px) rotate(4deg);
+        }
+      }
+
+      .float-card {
+        position: absolute;
+        z-index: 2;
+        padding: 10px 14px;
+        border: 1px solid rgb(255 255 255 / 76%);
+        border-radius: 14px;
+        background: rgb(255 254 250 / 94%);
+        box-shadow: 0 9px 23px rgb(39 71 48 / 10%);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .float-card--top {
+        top: 23%;
+        right: 6%;
+        transform: rotate(5deg);
+      }
+
+      .float-card--bottom {
+        bottom: 22%;
+        left: 7%;
+        transform: rotate(-5deg);
+      }
+
+      .game-shell {
+        max-width: 760px;
+        margin: 8px auto 0;
+      }
+
+      .game-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .phase-label {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .phase-number {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--lime);
+        color: var(--green-dark);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .score-pill {
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--card);
+        font-size: 13px;
+        font-weight: 850;
+      }
+
+      .score-pill span {
+        color: var(--green);
+      }
+
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 19px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .progress-track {
+        height: 7px;
+        flex: 1;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e4e6d9;
+      }
+
+      .progress-value {
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #7dba61, var(--green));
+        transition: width 350ms ease;
+      }
+
+      .quiz-card,
+      .result-card {
+        padding: clamp(24px, 5vw, 44px);
+        border: 1px solid rgb(255 255 255 / 84%);
+        border-radius: 26px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .question-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .question-count,
+      .difficulty {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .difficulty {
+        padding: 6px 9px;
+        border-radius: 7px;
+        background: #f1f3e8;
+        color: var(--green);
+        letter-spacing: 0.05em;
+      }
+
+      .quiz-card h2,
+      .result-card h2 {
+        margin-bottom: 24px;
+        font-size: clamp(23px, 4vw, 32px);
+        font-weight: 850;
+        letter-spacing: -0.045em;
+        line-height: 1.25;
+      }
+
+      .answers {
+        display: grid;
+        gap: 10px;
+      }
+
+      .answer {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        gap: 13px;
+        padding: 10px 15px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #fffefa;
+        color: var(--ink);
+        cursor: pointer;
+        text-align: left;
+        transition:
+          border-color 150ms ease,
+          background 150ms ease,
+          transform 150ms ease;
+      }
+
+      .answer:hover:not(:disabled) {
+        transform: translateX(3px);
+        border-color: #9dc18d;
+        background: #f7faef;
+      }
+
+      .answer-letter {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+        place-items: center;
+        border-radius: 9px;
+        background: #f0f1e8;
+        color: #56665c;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .answer-text {
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 1.45;
+      }
+
+      .answer:disabled {
+        cursor: default;
+      }
+
+      .answer.is-correct {
+        border-color: #76b18b;
+        background: #edf7ee;
+        animation: correct-pop 350ms ease both;
+      }
+
+      .answer.is-correct .answer-letter {
+        background: #d5efdc;
+        color: #267345;
+      }
+
+      .answer.is-wrong {
+        border-color: #e3a18d;
+        background: #fff1eb;
+        animation: gentle-shake 350ms ease both;
+      }
+
+      .answer.is-wrong .answer-letter {
+        background: #ffe0d4;
+        color: #a7472f;
+      }
+
+      @keyframes correct-pop {
+        50% {
+          transform: scale(1.012);
+        }
+      }
+
+      @keyframes gentle-shake {
+        25%,
+        75% {
+          transform: translateX(-3px);
+        }
+
+        50% {
+          transform: translateX(3px);
+        }
+      }
+
+      .feedback {
+        margin-top: 17px;
+        padding: 14px 15px;
+        border-radius: 12px;
+        animation: arrive 220ms ease both;
+      }
+
+      .feedback--correct {
+        background: #edf7ee;
+        color: #286744;
+      }
+
+      .feedback--wrong {
+        background: #fff1eb;
+        color: #823e2b;
+      }
+
+      .feedback-title {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 14px;
+        font-weight: 900;
+      }
+
+      .feedback-description {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .quiz-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 23px;
+      }
+
+      .points-hint {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .result-card {
+        margin: 34px auto 0;
+        max-width: 650px;
+        padding-block: clamp(38px, 8vw, 60px);
+        text-align: center;
+      }
+
+      .result-sticker {
+        display: grid;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 21px;
+        place-items: center;
+        border-radius: 28px;
+        background: var(--lime);
+        font-size: 47px;
+        transform: rotate(-5deg);
+      }
+
+      .result-card .eyebrow {
+        margin-bottom: 16px;
+      }
+
+      .result-card .eyebrow::before {
+        display: none;
+      }
+
+      .result-card h2 {
+        margin-bottom: 9px;
+        font-size: clamp(29px, 5vw, 42px);
+      }
+
+      .result-subtitle {
+        margin-bottom: 22px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .phase-score,
+      .total-score {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: #f3f5e9;
+        color: var(--green-dark);
+        font-weight: 850;
+      }
+
+      .total-score {
+        margin: 10px 0 6px;
+        padding: 18px 24px;
+        background: var(--lime);
+        font-size: 15px;
+      }
+
+      .phase-score strong,
+      .total-score strong {
+        font-size: 26px;
+        letter-spacing: -0.06em;
+      }
+
+      .result-message {
+        max-width: 390px;
+        margin: 16px auto 25px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      .site-footer {
+        width: min(960px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 0 0 24px;
+        color: #79837b;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      @media (max-width: 660px) {
+        .site-header {
+          width: calc(100% - 32px);
+          height: 68px;
+        }
+
+        .brand {
+          gap: 8px;
+          font-size: 13px;
+        }
+
+        .brand-mark {
+          width: 32px;
+          height: 32px;
+          font-size: 17px;
+        }
+
+        .header-note {
+          font-size: 9px;
+          letter-spacing: 0.08em;
+        }
+
+        main {
+          width: calc(100% - 28px);
+          min-height: calc(100vh - 68px - 45px);
+          padding: 8px 0 32px;
+        }
+
+        .welcome {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          border-radius: 24px;
+        }
+
+        .welcome-copy {
+          padding: 38px 28px 29px;
+        }
+
+        .welcome h1 {
+          margin-top: 16px;
+          font-size: clamp(46px, 13vw, 68px);
+        }
+
+        .welcome-description {
+          font-size: 14px;
+        }
+
+        .welcome-facts {
+          margin-bottom: 22px;
+        }
+
+        .hero-art {
+          min-height: 245px;
+        }
+
+        .hero-art::before {
+          width: 245px;
+          height: 245px;
+        }
+
+        .hero-art::after {
+          width: 340px;
+          height: 340px;
+        }
+
+        .court {
+          inset: 13% 14%;
+        }
+
+        .ball {
+          width: 118px;
+          height: 118px;
+          border-width: 6px;
+          font-size: 60px;
+        }
+
+        .float-card--top {
+          top: 15%;
+          right: 6%;
+        }
+
+        .float-card--bottom {
+          bottom: 14%;
+          left: 6%;
+        }
+
+        .game-shell {
+          margin-top: 3px;
+        }
+
+        .game-topline {
+          margin-bottom: 14px;
+        }
+
+        .quiz-card,
+        .result-card {
+          padding: 23px 18px;
+          border-radius: 21px;
+        }
+
+        .quiz-card h2 {
+          margin-bottom: 19px;
+        }
+
+        .answer {
+          min-height: 54px;
+          gap: 10px;
+          padding: 9px 11px;
+        }
+
+        .answer-text {
+          font-size: 13px;
+        }
+
+        .quiz-footer {
+          align-items: flex-start;
+        }
+
+        .quiz-footer .primary-button {
+          min-height: 46px;
+          padding-inline: 14px;
+          font-size: 12px;
+        }
+
+        .points-hint {
+          max-width: 112px;
+          padding-top: 5px;
+          font-size: 11px;
+          line-height: 1.5;
+        }
+
+        .result-card {
+          margin-top: 14px;
+        }
+
+        .site-footer {
+          width: calc(100% - 28px);
+          font-size: 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Desafio Educação Física, início">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>DESAFIO <span aria-hidden="true">/</span> EDUCAÇÃO FÍSICA</span>
+      </a>
+      <span class="header-note">Aprender também é jogar.</span>
+    </header>
+
+    <main id="app">
+      <section class="welcome screen" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow">Conhecimento em movimento</p>
+          <h1 id="welcome-title">Seu próximo desafio <span>começa aqui.</span></h1>
+          <p class="welcome-description">
+            Esportes, saúde e movimento: teste o que sabe e aprenda uma coisa
+            nova a cada pergunta. Preparado para jogar?
+          </p>
+          <div class="welcome-facts" aria-label="Como funciona o jogo">
+            <span class="fact">⚡ 4 fases</span>
+            <span class="fact">✳ 20 perguntas</span>
+            <span class="fact">◎ Até 200 pontos</span>
+          </div>
+          <button class="primary-button" id="start-button" type="button">
+            INICIAR JOGO <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="court"></div>
+          <div class="ball">⚽</div>
+          <span class="float-card float-card--top">Mente ativa 🧠</span>
+          <span class="float-card float-card--bottom">Corpo em movimento ✨</span>
+        </div>
+      </section>
+      <div id="game-area" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      Desafio Educação Física · Aprender, movimentar, respeitar.
+    </footer>
+
+    <script>
+      const phases = [
+        {
+          title: "Conhecendo os Esportes",
+          questions: [
+            {
+              difficulty: "Fácil",
+              text: "No futebol, qual jogador pode usar as mãos dentro da própria área para defender a bola?",
+              options: ["O goleiro", "O atacante", "O volante", "O árbitro assistente"],
+              answer: 0,
+              explanation: "O goleiro é o único jogador que pode tocar a bola com as mãos, mas somente dentro da própria área.",
+            },
+            {
+              difficulty: "Médio",
+              text: "Quantos toques, no máximo, uma equipe pode dar antes de enviar a bola para o outro lado no vôlei?",
+              options: ["Dois toques", "Três toques", "Quatro toques", "Cinco toques"],
+              answer: 1,
+              explanation: "A equipe pode dar até três toques antes de devolver a bola. O bloqueio não conta como um desses toques.",
+            },
+            {
+              difficulty: "Fácil",
+              text: "Qual fundamento do basquete faz a bola quicar no chão enquanto a pessoa se desloca?",
+              options: ["Manchete", "Arremesso", "Drible", "Bloqueio"],
+              answer: 2,
+              explanation: "No drible, a pessoa bate a bola no chão para se deslocar sem perder a posse.",
+            },
+            {
+              difficulty: "Médio",
+              text: "No handebol, qual ação é permitida a quem está com a bola?",
+              options: [
+                "Ficar parado segurando a bola sem limite de tempo.",
+                "Dar até três passos sem quicá-la.",
+                "Chutar a bola para fazer um passe.",
+                "Entrar na área do goleiro para arremessar.",
+              ],
+              answer: 1,
+              explanation: "Quem tem a posse pode dar até três passos sem quicar a bola; depois, precisa passar, arremessar ou driblar.",
+            },
+            {
+              difficulty: "Difícil",
+              text: "Qual alternativa diferencia corretamente um esporte coletivo de um esporte individual?",
+              options: [
+                "No coletivo, só há regras; no individual, não há regras.",
+                "O coletivo é sempre disputado em quadra e o individual, ao ar livre.",
+                "O individual não exige preparação física.",
+                "No coletivo, os participantes atuam em equipe; no individual, cada atleta compete principalmente por si.",
+              ],
+              answer: 3,
+              explanation: "A principal diferença é como os participantes competem: em equipe nos esportes coletivos e principalmente por si nos individuais.",
+            },
+          ],
+        },
+        {
+          title: "Corpo em Movimento",
+          questions: [
+            {
+              difficulty: "Fácil",
+              text: "Qual capacidade física permite fazer força para empurrar, puxar ou levantar algo?",
+              options: ["Força", "Flexibilidade", "Agilidade", "Velocidade"],
+              answer: 0,
+              explanation: "A força é a capacidade de produzir tensão muscular para empurrar, puxar ou sustentar uma carga.",
+            },
+            {
+              difficulty: "Médio",
+              text: "A capacidade de fazer movimentos rápidos e mudar de direção com controle é chamada de:",
+              options: ["Resistência", "Agilidade", "Flexibilidade", "Força"],
+              answer: 1,
+              explanation: "Agilidade combina rapidez e controle para mudar a direção do movimento.",
+            },
+            {
+              difficulty: "Fácil",
+              text: "Por que é importante aquecer antes de uma atividade física mais intensa?",
+              options: [
+                "Para cansar o corpo antes do exercício.",
+                "Para substituir toda a atividade física.",
+                "Para preparar o corpo gradualmente para o movimento.",
+                "Para impedir que o corpo transpire.",
+              ],
+              answer: 2,
+              explanation: "O aquecimento eleva a atividade do corpo aos poucos e o prepara para os movimentos que vêm a seguir.",
+            },
+            {
+              difficulty: "Médio",
+              text: "Flexibilidade é a capacidade de:",
+              options: [
+                "Manter uma atividade por bastante tempo.",
+                "Fazer movimentos em pouco tempo.",
+                "Mudar de direção com rapidez.",
+                "Mover as articulações com amplitude e controle.",
+              ],
+              answer: 3,
+              explanation: "Flexibilidade está relacionada à amplitude dos movimentos possíveis nas articulações.",
+            },
+            {
+              difficulty: "Difícil",
+              text: "Em uma corrida longa, qual capacidade física ajuda a manter o esforço por mais tempo?",
+              options: ["Resistência", "Velocidade", "Agilidade", "Flexibilidade"],
+              answer: 0,
+              explanation: "A resistência ajuda o corpo a sustentar uma atividade durante mais tempo sem parar.",
+            },
+          ],
+        },
+        {
+          title: "Saúde e Qualidade de Vida",
+          questions: [
+            {
+              difficulty: "Fácil",
+              text: "Qual hábito ajuda a cuidar da saúde no dia a dia?",
+              options: [
+                "Passar o dia inteiro sentado.",
+                "Combinar movimento, descanso e alimentação variada.",
+                "Pular todas as refeições.",
+                "Evitar beber água.",
+              ],
+              answer: 1,
+              explanation: "Movimentar-se, dormir e descansar bem, beber água e ter alimentação variada contribuem para a saúde.",
+            },
+            {
+              difficulty: "Médio",
+              text: "O que significa sedentarismo?",
+              options: [
+                "Praticar esportes todos os dias.",
+                "Fazer alongamento antes de treinar.",
+                "Passar muito tempo sem atividade física suficiente.",
+                "Ter uma alimentação com vários alimentos.",
+              ],
+              answer: 2,
+              explanation: "O sedentarismo está relacionado a pouca atividade física e muito tempo em comportamentos sedentários.",
+            },
+            {
+              difficulty: "Fácil",
+              text: "Qual opção representa uma refeição mais variada?",
+              options: [
+                "Apenas refrigerante e salgadinho.",
+                "Somente um alimento em todas as refeições.",
+                "Pular o almoço e compensar depois.",
+                "Arroz, feijão, legumes e outras fontes de nutrientes.",
+              ],
+              answer: 3,
+              explanation: "Uma alimentação variada pode incluir diferentes grupos de alimentos, como cereais, leguminosas e legumes.",
+            },
+            {
+              difficulty: "Médio",
+              text: "Fazer pausas para se movimentar depois de bastante tempo sentado é uma boa ideia porque:",
+              options: [
+                "Ajuda a interromper longos períodos parado.",
+                "Substitui a necessidade de dormir.",
+                "Garante que ninguém fique doente.",
+                "Faz a alimentação deixar de ser importante.",
+              ],
+              answer: 0,
+              explanation: "Pausas ativas interrompem o tempo prolongado sentado e ajudam a incluir mais movimento na rotina.",
+            },
+            {
+              difficulty: "Difícil",
+              text: "Qual afirmação sobre atividade física e saúde é mais adequada?",
+              options: [
+                "Só o esporte competitivo conta como atividade física.",
+                "Diferentes movimentos no cotidiano também podem ser atividade física.",
+                "Uma atividade intensa é obrigatória para todas as pessoas.",
+                "Atividade física e descanso são incompatíveis.",
+              ],
+              answer: 1,
+              explanation: "Atividades físicas incluem diversos movimentos do cotidiano; não precisam ser competitivas para fazer parte de uma rotina ativa.",
+            },
+          ],
+        },
+        {
+          title: "Desafio Final",
+          questions: [
+            {
+              difficulty: "Fácil",
+              text: "Pular corda, amarelinha e pega-pega são exemplos de:",
+              options: [
+                "Esportes praticados apenas por atletas profissionais.",
+                "Exercícios que só podem ser feitos em uma academia.",
+                "Jogos e brincadeiras populares.",
+                "Regras oficiais do basquete.",
+              ],
+              answer: 2,
+              explanation: "Pular corda, amarelinha e pega-pega são brincadeiras conhecidas e praticadas em muitos lugares.",
+            },
+            {
+              difficulty: "Médio",
+              text: "Durante uma partida, uma pessoa nova quer participar. O que a equipe pode fazer para incluí-la?",
+              options: [
+                "Explicar as regras e adaptar a brincadeira para que todos participem.",
+                "Dizer que só os melhores podem jogar.",
+                "Ignorá-la e continuar a partida.",
+                "Parar de respeitar as regras.",
+              ],
+              answer: 0,
+              explanation: "Explicar, acolher e adaptar quando necessário são formas de promover inclusão e participação.",
+            },
+            {
+              difficulty: "Fácil",
+              text: "Qual é uma atitude que demonstra trabalho em equipe?",
+              options: [
+                "Esconder a bola dos colegas.",
+                "Cooperar e conversar com os colegas durante o jogo.",
+                "Culpar alguém por cada erro.",
+                "Impedir que os outros participem.",
+              ],
+              answer: 1,
+              explanation: "Cooperar, comunicar-se e respeitar os colegas ajudam a equipe a jogar e aprender junto.",
+            },
+            {
+              difficulty: "Médio",
+              text: "Por que o alongamento pode fazer parte de uma atividade física?",
+              options: [
+                "Porque elimina todo risco de lesão.",
+                "Porque sempre substitui o aquecimento.",
+                "Porque garante que ninguém sentirá dor.",
+                "Porque trabalha a amplitude dos movimentos, respeitando os limites do corpo.",
+              ],
+              answer: 3,
+              explanation: "O alongamento trabalha a amplitude dos movimentos. Deve ser feito com cuidado e respeitando o próprio corpo.",
+            },
+            {
+              difficulty: "Difícil",
+              text: "Em um jogo, uma pessoa erra um passe. Qual atitude respeitosa ajuda a equipe?",
+              options: [
+                "Fazer uma brincadeira para constrangê-la.",
+                "Tirar essa pessoa de todas as próximas atividades.",
+                "Incentivá-la e combinar como fazer a próxima jogada juntos.",
+                "Parar de passar a bola para ela.",
+              ],
+              answer: 2,
+              explanation: "Acolher os erros, incentivar e planejar juntos valoriza o respeito e fortalece o trabalho em equipe.",
+            },
+          ],
+        },
+      ];
+
+      const letters = ["A", "B", "C", "D"];
+      const app = document.querySelector("#app");
+      const gameArea = document.querySelector("#game-area");
+      const startButton = document.querySelector("#start-button");
+      let phaseIndex = 0;
+      let questionIndex = 0;
+      let score = 0;
+      let phaseScore = 0;
+      let selectedAnswer = null;
+
+      startButton.addEventListener("click", startGame);
+
+      function startGame() {
+        phaseIndex = 0;
+        questionIndex = 0;
+        score = 0;
+        phaseScore = 0;
+        selectedAnswer = null;
+        document.querySelector(".welcome").hidden = true;
+        renderQuestion();
+      }
+
+      function getProgress() {
+        return ((phaseIndex * 5 + questionIndex) / 20) * 100;
+      }
+
+      function renderQuestion() {
+        const phase = phases[phaseIndex];
+        const question = phase.questions[questionIndex];
+        selectedAnswer = null;
+
+        gameArea.innerHTML = `
+          <section class="game-shell screen" aria-labelledby="question-title">
+            <div class="game-topline">
+              <div class="phase-label">
+                <span class="phase-number" aria-hidden="true">0${phaseIndex + 1}</span>
+                <span><span class="visually-hidden">Fase </span>${phase.title}</span>
+              </div>
+              <div class="score-pill">Pontos <span id="score-value">${score}</span> <span aria-hidden="true">/ 200</span></div>
+            </div>
+            <div class="progress-wrap">
+              <span>PROGRESSO</span>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Progresso do jogo"
+                aria-valuemin="0"
+                aria-valuemax="20"
+                aria-valuenow="${phaseIndex * 5 + questionIndex}"
+              >
+                <div class="progress-value" style="width: ${getProgress()}%"></div>
+              </div>
+              <span>${phaseIndex * 5 + questionIndex}/20</span>
+            </div>
+            <div class="quiz-card">
+              <div class="question-kicker">
+                <span class="question-count">PERGUNTA 0${questionIndex + 1} <span aria-hidden="true">/ 05</span></span>
+                <span class="difficulty">${question.difficulty}</span>
+              </div>
+              <h2 id="question-title">${question.text}</h2>
+              <div class="answers" role="group" aria-label="Escolha uma alternativa">
+                ${question.options
+                  .map(
+                    (option, index) => `
+                      <button class="answer" type="button" data-answer="${index}">
+                        <span class="answer-letter" aria-hidden="true">${letters[index]}</span>
+                        <span class="answer-text">${option}</span>
+                      </button>
+                    `,
+                  )
+                  .join("")}
+              </div>
+              <div id="feedback" aria-live="assertive"></div>
+              <div class="quiz-footer">
+                <span class="points-hint">Cada acerto vale <strong>10 pontos</strong></span>
+                <button class="primary-button" id="continue-button" type="button" disabled>
+                  CONTINUAR <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+
+        gameArea.querySelectorAll(".answer").forEach((button) => {
+          button.addEventListener("click", () =>
+            selectAnswer(Number(button.dataset.answer)),
+          );
+        });
+        gameArea
+          .querySelector("#continue-button")
+          .addEventListener("click", advance);
+        gameArea.querySelector(".answer").focus({ preventScroll: true });
+      }
+
+      function selectAnswer(answerIndex) {
+        if (selectedAnswer !== null) return;
+        selectedAnswer = answerIndex;
+
+        const question = phases[phaseIndex].questions[questionIndex];
+        const isCorrect = answerIndex === question.answer;
+        const answerButtons = gameArea.querySelectorAll(".answer");
+
+        answerButtons.forEach((button, index) => {
+          button.disabled = true;
+          if (index === question.answer) button.classList.add("is-correct");
+          if (index === answerIndex && !isCorrect) {
+            button.classList.add("is-wrong");
+          }
+        });
+
+        if (isCorrect) {
+          score += 10;
+          phaseScore += 10;
+          gameArea.querySelector("#score-value").textContent = score;
+        }
+
+        const feedback = gameArea.querySelector("#feedback");
+        feedback.className = `feedback ${isCorrect ? "feedback--correct" : "feedback--wrong"}`;
+        feedback.innerHTML = `
+          <span class="feedback-title">${isCorrect ? "Mandou bem! +10 pontos ✨" : "Não foi dessa vez! 💪"}</span>
+          <p class="feedback-description">${isCorrect ? "Resposta certa. Continue no desafio!" : `A resposta correta é ${letters[question.answer]}: ${question.options[question.answer]}. ${question.explanation}`}</p>
+        `;
+
+        const continueButton = gameArea.querySelector("#continue-button");
+        continueButton.disabled = false;
+        continueButton.innerHTML =
+          questionIndex === 4
+            ? `VER RESULTADO <span aria-hidden="true">→</span>`
+            : `PRÓXIMA PERGUNTA <span aria-hidden="true">→</span>`;
+        continueButton.focus({ preventScroll: true });
+      }
+
+      function advance() {
+        if (questionIndex < 4) {
+          questionIndex += 1;
+          renderQuestion();
+          return;
+        }
+
+        renderPhaseResult();
+      }
+
+      function renderPhaseResult() {
+        const phase = phases[phaseIndex];
+        const isLastPhase = phaseIndex === phases.length - 1;
+        gameArea.innerHTML = `
+          <section class="result-card screen" aria-labelledby="phase-result-title">
+            <div class="result-sticker" aria-hidden="true">${isLastPhase ? "🏁" : "🌟"}</div>
+            <p class="eyebrow">FASE 0${phaseIndex + 1} CONCLUÍDA</p>
+            <h2 id="phase-result-title">${phase.title}</h2>
+            <p class="result-subtitle">Você terminou esta fase. Olha só o seu resultado:</p>
+            <div class="phase-score"><strong>${phaseScore}</strong><span>de 50 pontos</span></div>
+            <p class="result-message">${isLastPhase ? "Última fase concluída. Hora de descobrir sua pontuação final!" : "Respire fundo, comemore essa conquista e prepare-se para o próximo desafio."}</p>
+            <button class="primary-button" id="phase-continue" type="button">
+              ${isLastPhase ? "VER MEU RESULTADO" : "PRÓXIMA FASE"} <span aria-hidden="true">→</span>
+            </button>
+          </section>
+        `;
+        gameArea.querySelector("#phase-continue").addEventListener("click", () => {
+          if (isLastPhase) {
+            renderFinalResult();
+            return;
+          }
+          phaseIndex += 1;
+          questionIndex = 0;
+          phaseScore = 0;
+          renderQuestion();
+        });
+        gameArea.querySelector("#phase-continue").focus({ preventScroll: true });
+      }
+
+      function getFinalResult() {
+        if (score >= 190) {
+          return {
+            title: "Campeão do Conhecimento!",
+            message: "Que jogada incrível! Você mostrou que entende muito de Educação Física. Continue se movimentando e aprendendo.",
+            emoji: "🏆",
+          };
+        }
+        if (score >= 160) {
+          return {
+            title: "Craque da Educação Física!",
+            message: "Seu conhecimento está voando! Continue explorando esportes, saúde e tudo o que o movimento pode ensinar.",
+            emoji: "🥇",
+          };
+        }
+        if (score >= 110) {
+          return {
+            title: "Atleta do Conhecimento!",
+            message: "Mandou muito bem! Cada partida é uma chance de aprender algo novo. Continue nessa jornada.",
+            emoji: "⭐",
+          };
+        }
+        return {
+          title: "Aprendiz em Movimento!",
+          message: "Todo craque começa aprendendo. Explore as explicações, pratique com respeito e tente de novo: você consegue!",
+          emoji: "🌱",
+        };
+      }
+
+      function renderFinalResult() {
+        const result = getFinalResult();
+        gameArea.innerHTML = `
+          <section class="result-card screen" aria-labelledby="final-result-title">
+            <div class="result-sticker" aria-hidden="true">${result.emoji}</div>
+            <p class="eyebrow">DESAFIO CONCLUÍDO</p>
+            <h2 id="final-result-title">${result.title}</h2>
+            <p class="result-subtitle">Seu resultado final:</p>
+            <div class="total-score"><strong>${score}</strong><span>/ 200 pontos</span></div>
+            <p class="result-message">${result.message}</p>
+            <button class="primary-button" id="replay-button" type="button">
+              JOGAR NOVAMENTE <span aria-hidden="true">↻</span>
+            </button>
+          </section>
+        `;
+        gameArea.querySelector("#replay-button").addEventListener("click", () => {
+          gameArea.replaceChildren();
+          document.querySelector(".welcome").hidden = false;
+          startGame();
+        });
+        gameArea.querySelector("#replay-button").focus({ preventScroll: true });
+      }
+    </script>
+  </body>
+</html>
